@@ -1,0 +1,11 @@
+.git
+.next
+node_modules
+.env*
+tests
+coverage
+.claude
+.agents
+*.tsbuildinfo
+Dockerfile
+compose.yaml

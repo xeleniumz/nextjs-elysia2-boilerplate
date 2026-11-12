@@ -1,0 +1,8 @@
+services:
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    # API_SECRET_KEY and DB_TXN_* come from .env at run time, never the image.
+    env_file: .env
+    restart: unless-stopped
