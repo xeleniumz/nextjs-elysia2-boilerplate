@@ -4,7 +4,7 @@ import fs from "fs";
 import { defineConfig } from "drizzle-kit";
 
 const prefix = "DB_EXAMPLE";
-const dbPath = "./src/libs/db/drizzle";
+const dbPath = "./server/libs/db/drizzle";
 const pathName = prefix.split("_")[1].toLowerCase();
 
 const DB_USERNAME = process.env[`${prefix}_USERNAME`];
