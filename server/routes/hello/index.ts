@@ -1,8 +1,9 @@
 import { Elysia, t } from "elysia";
 
-import { responseHandler } from "../../plugins/response";
+import { ok, responseHandler } from "../../plugins/response";
+import { greet } from "./service";
 
-// Example feature: copy this folder to start a new one, then .use() it in src/app.ts.
+// Example feature: copy this folder to start a new one, then .use() it in server/app.ts.
 export const hello = new Elysia({ prefix: "/hello", name: "hello" })
   .use(responseHandler)
   .get(
@@ -12,7 +13,5 @@ export const hello = new Elysia({ prefix: "/hello", name: "hello" })
         name: t.Optional(t.String({ minLength: 1, maxLength: 50 })),
       }),
     },
-    async ({ requestId, query: { name } }) => {
-      return { requestId, name };
-    },
+    async ({ requestId, query: { name } }) => ok(await greet(name), requestId),
   );

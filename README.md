@@ -181,7 +181,7 @@ export default async function Page() {
 [`server/libs/db/index.ts`](server/libs/db/index.ts) creates one connection pool per database prefix:
 
 ```ts
-export const dbTxn = createDb("DB_EXAMPLE"); // reads DB_EXAMPLE_HOST, DB_EXAMPLE_USERNAME, …
+export const db = createDb("DB_EXAMPLE"); // reads DB_EXAMPLE_HOST, DB_EXAMPLE_USERNAME, …
 ```
 
 To add another database, add a `createDb("DB_OTHER")` line and set the matching `DB_OTHER_*` environment variables.

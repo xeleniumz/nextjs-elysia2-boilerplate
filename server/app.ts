@@ -1,6 +1,7 @@
 import { Elysia, t } from "elysia";
 import { responseHandler, ok } from "./plugins/response";
 import { securityHeaders } from "./plugins/security";
+import { hello } from "./routes/hello";
 
 /** The whole API. Next mounts it in app/api/[[...slugs]]/route.ts; tests call app.handle(). */
 export const app = new Elysia({ name: "api", prefix: "/api" })
@@ -16,4 +17,5 @@ export const app = new Elysia({ name: "api", prefix: "/api" })
       }),
     },
     ({ body, requestId }) => ok(body, requestId),
-  );
+  )
+  .use(hello);

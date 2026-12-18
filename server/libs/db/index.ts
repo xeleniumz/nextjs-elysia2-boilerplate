@@ -22,5 +22,5 @@ function createDb(prefix: string) {
   return drizzle({ client: pool, logger: isDev });
 }
 
-// One line per database. Import with: import { dbTxn } from "../../libs/db";
-export const dbTxn = createDb("DB_EXAMPLE");
+// One line per database. Import with: import { db } from "../../libs/db";
+export const db = createDb("DB_EXAMPLE");
